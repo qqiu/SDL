@@ -942,6 +942,9 @@ int SDL_GetEventDescription(const SDL_Event *event, char *buf, int buflen)
         SDL_EVENT_CASE(SDL_EVENT_CAMERA_DEVICE_DENIED)
         PRINT_CAMERADEV_EVENT(event);
         break;
+        SDL_EVENT_CASE(SDL_EVENT_CAMERA_FRAME_AVAILABLE)
+        PRINT_CAMERADEV_EVENT(event);
+        break;
 #undef PRINT_CAMERADEV_EVENT
 
         SDL_EVENT_CASE(SDL_EVENT_NOTIFICATION_ACTION_INVOKED)
@@ -997,6 +1000,7 @@ static void SDL_LogEvent(const SDL_Event *event)
          (event->type == SDL_EVENT_PEN_AXIS) ||
          (event->type == SDL_EVENT_PEN_MOTION) ||
          (event->type == SDL_EVENT_PINCH_UPDATE) ||
+         (event->type == SDL_EVENT_CAMERA_FRAME_AVAILABLE) ||
          (event->type == SDL_EVENT_GAMEPAD_AXIS_MOTION) ||
          (event->type == SDL_EVENT_GAMEPAD_SENSOR_UPDATE) ||
          (event->type == SDL_EVENT_GAMEPAD_TOUCHPAD_MOTION) ||

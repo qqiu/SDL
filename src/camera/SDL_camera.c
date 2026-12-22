@@ -948,6 +948,15 @@ bool SDL_CameraThreadIterate(SDL_Camera *device)
             slist->next = device->filled_output_surfaces.next;
             device->filled_output_surfaces.next = slist;
             SDL_UnlockMutex(device->lock);
+
+            // wake the app if it is waiting for events. There is at most one event per queued frame, as frames are dropped when the queue is full.
+            if (SDL_EventEnabled(SDL_EVENT_CAMERA_FRAME_AVAILABLE)) {
+                SDL_Event event;
+                SDL_zero(event);
+                event.type = SDL_EVENT_CAMERA_FRAME_AVAILABLE;
+                event.cdevice.which = device->instance_id;
+                SDL_PushEvent(&event);
+            }
         } else {
             // the frame was dropped, put the output surface back on the empty list.
             SDL_LockMutex(device->lock);

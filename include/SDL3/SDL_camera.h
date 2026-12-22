@@ -454,6 +454,8 @@ extern SDL_DECLSPEC bool SDLCALL SDL_GetCameraFormat(SDL_Camera *camera, SDL_Cam
  *
  * This is a non blocking API. If there is a frame available, a non-NULL
  * surface is returned, and timestampNS will be filled with a non-zero value.
+ * An SDL_EVENT_CAMERA_FRAME_AVAILABLE event is sent for each new frame, so you
+ * can wait for events instead of polling this function.
  *
  * Note that an error case can also return NULL, but a NULL by itself is
  * normal and just signifies that a new frame is not yet available. Note that
