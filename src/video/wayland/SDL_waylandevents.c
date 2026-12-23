@@ -1291,8 +1291,13 @@ static void pointer_dispatch_axis(Wayland_Seat *seat)
         break;
     }
 
-    SDL_SendMouseWheel(seat->pointer.pending_frame.timestamp_ns,
-                       seat->pointer.focus->sdlwindow, seat->pointer.sdl_id, x, y, direction);
+    if (seat->pointer.pending_frame.axis.finger) {
+        SDL_SendMouseWheelFinger(seat->pointer.pending_frame.timestamp_ns,
+                                 seat->pointer.focus->sdlwindow, seat->pointer.sdl_id, x, y, direction);
+    } else {
+        SDL_SendMouseWheel(seat->pointer.pending_frame.timestamp_ns,
+                           seat->pointer.focus->sdlwindow, seat->pointer.sdl_id, x, y, direction);
+    }
 
     // Only send a stop if both axes have stopped.
     if (x == 0.f && y == 0.f && seat->pointer.pending_frame.axis.have_stop) {
@@ -1359,7 +1364,8 @@ static void pointer_handle_frame(void *data, struct wl_pointer *pointer)
 
 static void pointer_handle_axis_source(void *data, struct wl_pointer *pointer, uint32_t axis_source)
 {
-    // unimplemented
+    Wayland_Seat *seat = (Wayland_Seat *)data;
+    seat->pointer.pending_frame.axis.finger = (axis_source == WL_POINTER_AXIS_SOURCE_FINGER);
 }
 
 static void pointer_handle_axis_stop(void *data, struct wl_pointer *pointer, uint32_t time, uint32_t axis)

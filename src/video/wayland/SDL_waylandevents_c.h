@@ -245,6 +245,7 @@ struct Wayland_Seat
 
                 SDL_MouseWheelDirection direction;
                 bool have_stop;
+                bool finger;
             } axis;
 
             struct wl_surface *enter_surface;

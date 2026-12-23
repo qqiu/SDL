@@ -1122,7 +1122,7 @@ void SDL_SendMouseButton(Uint64 timestamp, SDL_Window *window, SDL_MouseID mouse
     SDL_PrivateSendMouseButton(timestamp, window, mouseID, button, down, -1);
 }
 
-static void SDL_SendMouseWheelInternal(Uint64 timestamp, SDL_Window *window, SDL_MouseID mouseID, float x, float y, SDL_MouseWheelDirection direction)
+static void SDL_SendMouseWheelInternal(Uint64 timestamp, SDL_Window *window, SDL_MouseID mouseID, float x, float y, SDL_MouseWheelDirection direction, bool finger)
 {
     SDL_Mouse *mouse = SDL_GetMouse();
 
@@ -1149,6 +1149,7 @@ static void SDL_SendMouseWheelInternal(Uint64 timestamp, SDL_Window *window, SDL
         event.wheel.windowID = mouse->focus ? mouse->focus->id : 0;
         event.wheel.which = mouseID;
         event.wheel.direction = direction;
+        event.wheel.finger = finger;
         event.wheel.mouse_x = mouse->x;
         event.wheel.mouse_y = mouse->y;
 
@@ -1178,13 +1179,22 @@ void SDL_SendMouseWheel(Uint64 timestamp, SDL_Window *window, SDL_MouseID mouseI
         return;
     }
 
-    SDL_SendMouseWheelInternal(timestamp, window, mouseID, x, y, direction);
+    SDL_SendMouseWheelInternal(timestamp, window, mouseID, x, y, direction, false);
+}
+
+void SDL_SendMouseWheelFinger(Uint64 timestamp, SDL_Window *window, SDL_MouseID mouseID, float x, float y, SDL_MouseWheelDirection direction)
+{
+    if (x == 0.0f && y == 0.0f) {
+        return;
+    }
+
+    SDL_SendMouseWheelInternal(timestamp, window, mouseID, x, y, direction, true);
 }
 
 void SDL_SendMouseWheelStop(Uint64 timestamp, SDL_Window *window, SDL_MouseID mouseID, SDL_MouseWheelDirection direction)
 {
     // Send a (0.0, 0.0) event to signal a stop or "lift-off" event.
-    SDL_SendMouseWheelInternal(timestamp, window, mouseID, 0.f, 0.f, direction);
+    SDL_SendMouseWheelInternal(timestamp, window, mouseID, 0.f, 0.f, direction, false);
 }
 
 void SDL_QuitMouse(void)

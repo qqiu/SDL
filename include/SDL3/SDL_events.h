@@ -558,6 +558,7 @@ typedef struct SDL_MouseWheelEvent
     float mouse_y;      /**< Y coordinate, relative to window */
     Sint32 integer_x;   /**< The amount scrolled horizontally, accumulated to whole scroll "ticks" (added in 3.2.12) */
     Sint32 integer_y;   /**< The amount scrolled vertically, accumulated to whole scroll "ticks" (added in 3.2.12) */
+    bool finger;        /**< true if fingers scroll a touch surface, such as a trackpad. Only known on Wayland, false elsewhere */
 } SDL_MouseWheelEvent;
 
 /**

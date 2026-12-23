@@ -226,8 +226,9 @@ extern void SDL_SendMouseButton(Uint64 timestamp, SDL_Window *window, SDL_MouseI
 // Send a mouse button event with a click count
 extern void SDL_SendMouseButtonClicks(Uint64 timestamp, SDL_Window *window, SDL_MouseID mouseID, Uint8 button, bool down, int clicks);
 
-// Send a mouse wheel event
+// Send a mouse wheel event. The Finger variant is for scrolling with fingers on a touch surface.
 extern void SDL_SendMouseWheel(Uint64 timestamp, SDL_Window *window, SDL_MouseID mouseID, float x, float y, SDL_MouseWheelDirection direction);
+extern void SDL_SendMouseWheelFinger(Uint64 timestamp, SDL_Window *window, SDL_MouseID mouseID, float x, float y, SDL_MouseWheelDirection direction);
 extern void SDL_SendMouseWheelStop(Uint64 timestamp, SDL_Window *window, SDL_MouseID mouseID, SDL_MouseWheelDirection direction);
 
 // Warp the mouse within the window, potentially overriding relative mode
